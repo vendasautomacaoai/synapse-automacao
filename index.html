@@ -154,7 +154,7 @@ footer .logo-img{background:#fff;padding:6px 10px;height:56px}
 .brain-stage .orbit i{position:absolute;top:3px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#7cc46a;box-shadow:0 0 12px #7cc46a}
 .brain-stage .orbit2{animation:spinrev 10s linear infinite}
 .brain-stage .orbit2 i{top:auto;bottom:12px;background:#3fae9a;box-shadow:0 0 12px #3fae9a;width:7px;height:7px}
-.brain-stage img{width:96px;height:auto;position:relative;z-index:2;filter:drop-shadow(0 0 14px rgba(63,174,154,.55));animation:brainpulse 3.4s ease-in-out infinite}
+.hero-photo .brain-stage img{width:96px;height:auto;max-height:110px;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 0 14px rgba(63,174,154,.55));animation:brainpulse 3.4s ease-in-out infinite}
 .brain-stage .flash{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:3;pointer-events:none}
 .brain-stage .flash::after{content:"";position:absolute;inset:-20% auto -20% -80%;width:42%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:logoshine 4.5s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -173,7 +173,7 @@ footer .logo-img{background:#fff;padding:6px 10px;height:56px}
 @keyframes introsub{to{opacity:1}}
 @keyframes introflash{0%{left:-60%}100%{left:130%}}
 @keyframes introout{to{opacity:0;visibility:hidden;transform:translateY(-26px)}}
-@media(max-width:900px){.brain-stage{width:118px;height:118px}.brain-stage img{width:72px}.logo-tec{display:none}.logo-img{height:42px}}
+@media(max-width:900px){.brain-stage{width:118px;height:118px}.hero-photo .brain-stage img{width:72px;max-height:84px}.logo-tec{display:none}.logo-img{height:42px}}
 @media(max-width:900px){
   nav a:not(.btn){display:none}
   .hero-grid,.sec-head,.proj-feature,.sobre-grid,.cta-grid{grid-template-columns:1fr}
