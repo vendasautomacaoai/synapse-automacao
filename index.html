@@ -10,7 +10,7 @@
 <meta property="og:description" content="Sites, sistemas e automação que trabalham pela sua empresa. Veja projetos reais desenvolvidos pela Synapse.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop">
 <meta name="theme-color" content="#11365a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2311365a'/%3E%3Cg stroke='%233fae9a' stroke-width='2.4'%3E%3Cpath d='M18 22 32 14 46 24 40 40 24 44 16 34Z' fill='none'/%3E%3Cpath d='M18 22 40 40M32 14 24 44M46 24 16 34' fill='none' opacity='.55'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='18' cy='22' r='4'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%237cc46a'/%3E%3Ccircle cx='46' cy='24' r='4'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%237cc46a'/%3E%3Ccircle cx='24' cy='44' r='4'/%3E%3Ccircle cx='16' cy='34' r='3.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="cerebro-synapse.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -137,6 +137,43 @@ footer a:hover{text-decoration:underline}
 .btn{transition:background .2s ease,transform .2s ease}
 .btn:hover{transform:translateY(-1px)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Logo real animada (estilo Flash, profissional) ===== */
+.logo-img-wrap{position:relative;overflow:hidden;display:inline-flex;line-height:0}
+.logo-img{height:48px;width:auto;animation:logofloat 5s ease-in-out infinite}
+.logo-img-wrap::after{content:"";position:absolute;inset:-20% auto -20% -70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:logoshine 6s ease-in-out infinite}
+@keyframes logoshine{0%,55%{left:-70%}80%,100%{left:130%}}
+@keyframes logofloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.logo-tec{font-size:10.5px;letter-spacing:.3em;color:var(--teal);text-transform:uppercase;border-left:1px solid var(--line);padding-left:13px;line-height:1.5}
+footer .logo-img{background:#fff;padding:6px 10px;height:56px}
+/* Palco do cérebro no hero */
+.brain-stage{position:absolute;top:14px;right:14px;width:158px;height:158px;background:rgba(11,39,66,.92);border-radius:50%;display:grid;place-items:center;box-shadow:0 18px 40px rgba(11,39,66,.35)}
+.brain-stage .ring{position:absolute;inset:7px;border:1.6px dashed rgba(63,174,154,.75);border-radius:50%;animation:spin 16s linear infinite}
+.brain-stage .ring2{inset:18px;border-color:rgba(124,196,106,.5);animation:spinrev 11s linear infinite}
+.brain-stage .orbit{position:absolute;inset:0;animation:spin 7s linear infinite}
+.brain-stage .orbit i{position:absolute;top:3px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#7cc46a;box-shadow:0 0 12px #7cc46a}
+.brain-stage .orbit2{animation:spinrev 10s linear infinite}
+.brain-stage .orbit2 i{top:auto;bottom:12px;background:#3fae9a;box-shadow:0 0 12px #3fae9a;width:7px;height:7px}
+.brain-stage img{width:96px;height:auto;position:relative;z-index:2;filter:drop-shadow(0 0 14px rgba(63,174,154,.55));animation:brainpulse 3.4s ease-in-out infinite}
+.brain-stage .flash{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:3;pointer-events:none}
+.brain-stage .flash::after{content:"";position:absolute;inset:-20% auto -20% -80%;width:42%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:logoshine 4.5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinrev{to{transform:rotate(-360deg)}}
+@keyframes brainpulse{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.06) translateY(-3px)}}
+/* Abertura estilo Flash */
+#intro{position:fixed;inset:0;z-index:100;background:var(--paper);display:grid;place-items:center;animation:introout .7s ease 2.15s forwards;cursor:pointer}
+#intro .intro-in{text-align:center;padding:24px}
+#intro img{width:min(430px,82vw);height:auto;margin:0 auto;animation:intrologo 1.5s cubic-bezier(.2,.8,.25,1) both}
+#intro .intro-line{height:3px;width:0;margin:22px auto 14px;background:linear-gradient(90deg,var(--navy),var(--teal),var(--green));animation:introline 1.2s ease .45s forwards}
+#intro .intro-sub{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--teal);opacity:0;animation:introsub .8s ease 1s forwards}
+#intro .intro-flash{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#intro .intro-flash::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:38%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);animation:introflash 1.5s ease .55s both}
+@keyframes intrologo{0%{opacity:0;transform:scale(.82) translateY(16px);filter:blur(8px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes introline{to{width:min(360px,70vw)}}
+@keyframes introsub{to{opacity:1}}
+@keyframes introflash{0%{left:-60%}100%{left:130%}}
+@keyframes introout{to{opacity:0;visibility:hidden;transform:translateY(-26px)}}
+@media(max-width:900px){.brain-stage{width:118px;height:118px}.brain-stage img{width:72px}.logo-tec{display:none}.logo-img{height:42px}}
 @media(max-width:900px){
   nav a:not(.btn){display:none}
   .hero-grid,.sec-head,.proj-feature,.sobre-grid,.cta-grid{grid-template-columns:1fr}
@@ -149,16 +186,14 @@ footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="intro-in"><img src="logo-synapse.png" alt=""><div class="intro-line"></div><div class="intro-sub">Automação e Tecnologia</div></div><div class="intro-flash"></div></div>
 <div class="topbar"><div class="wrap">
   <span>Carapicuíba/SP · atendimento online para todo o Brasil</span>
   <span>WhatsApp <a href="https://wa.me/5511999099102?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Synapse%20e%20quero%20saber%20mais." target="_blank" rel="noopener">(11) 99909-9102</a></span>
 </div></div>
 
 <header><div class="wrap header-in">
-  <a class="logo" href="#" aria-label="Synapse Automação e Tecnologia">
-    <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#11365a"/><g class="brain"><g stroke="#3fae9a" stroke-width="2.2"><path class="wire" d="M18 22 32 14 46 24 40 40 24 44 16 34Z" fill="none"/><path class="wire wire2" d="M18 22 40 40M32 14 24 44M46 24 16 34" fill="none" opacity=".5"/></g><g fill="#fff"><circle class="node n1" cx="18" cy="22" r="3.8"/><circle class="node n2" cx="32" cy="14" r="3.8" fill="#7cc46a"/><circle class="node n3" cx="46" cy="24" r="3.8"/><circle class="node n4" cx="40" cy="40" r="3.8" fill="#7cc46a"/><circle class="node n5" cx="24" cy="44" r="3.8"/><circle class="node n6" cx="16" cy="34" r="3.2"/></g></g></svg>
-    <span><span class="logo-name">SYNAPSE</span><span class="logo-sub" style="display:block">Automação e Tecnologia</span></span>
-  </a>
+  <a class="logo" href="#" aria-label="Synapse Automação e Tecnologia"><span class="logo-img-wrap"><img class="logo-img" src="logo-synapse.png" alt="Synapse Automação"></span><span class="logo-tec">e<br>Tecnologia</span></a>
   <nav aria-label="Navegação principal">
     <a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#como">Como trabalhamos</a><a href="#sobre">Sobre</a>
     <a class="btn small" href="https://wa.me/5511999099102?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20gr%C3%A1tis%20da%20Synapse." target="_blank" rel="noopener">Demonstração grátis</a>
@@ -179,7 +214,7 @@ footer a:hover{text-decoration:underline}
   </div>
   <figure class="hero-photo" style="margin:0">
     <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1400&auto=format&fit=crop" alt="Interior de uma loja organizada, com prateleiras e produtos expostos" loading="eager">
-    <svg class="hero-brain" viewBox="0 0 64 64" role="img" aria-label="Logo animada da Synapse: cérebro formado por nós conectados"><rect width="64" height="64" rx="12" fill="#0b2742"/><g class="brain"><g stroke="#3fae9a" stroke-width="1.8"><path class="wire" d="M14 26 24 15 38 13 50 22 48 38 36 49 20 47 12 36Z" fill="none"/><path class="wire" d="M14 26 36 49M24 15 48 38M50 22 20 47M38 13 12 36M24 15 36 49" fill="none" opacity=".45"/></g><g fill="#fff"><circle class="node n1" cx="14" cy="26" r="3.4"/><circle class="node n2" cx="24" cy="15" r="3.4" fill="#7cc46a"/><circle class="node n3" cx="38" cy="13" r="3.4"/><circle class="node n4" cx="50" cy="22" r="3.4" fill="#7cc46a"/><circle class="node n5" cx="48" cy="38" r="3.4"/><circle class="node n6" cx="36" cy="49" r="3.4" fill="#7cc46a"/><circle class="node n7" cx="20" cy="47" r="3.2"/><circle class="node n3" cx="12" cy="36" r="3"/></g></g></svg>
+    <div class="brain-stage" role="img" aria-label="Cérebro da logo da Synapse em movimento"><span class="ring"></span><span class="ring ring2"></span><span class="orbit"><i></i></span><span class="orbit orbit2"><i></i></span><img src="cerebro-synapse.png" alt=""><span class="flash"></span></div>
     <div class="hero-badge"><strong>15+ projetos</strong><span>publicados e funcionando — plataformas, lojas, sistemas e vitrines comerciais.</span></div>
     <figcaption>Foto ilustrativa.</figcaption>
   </figure>
@@ -289,10 +324,7 @@ footer a:hover{text-decoration:underline}
 
 <footer><div class="wrap">
   <div class="foot">
-    <a class="logo" href="#" aria-label="Synapse Automação e Tecnologia">
-      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#ffffff"/><g class="brain"><g stroke="#0f7a6d" stroke-width="2.2"><path class="wire" d="M18 22 32 14 46 24 40 40 24 44 16 34Z" fill="none"/><path class="wire wire2" d="M18 22 40 40M32 14 24 44M46 24 16 34" fill="none" opacity=".5"/></g><g fill="#11365a"><circle class="node n1" cx="18" cy="22" r="3.8"/><circle class="node n2" cx="32" cy="14" r="3.8" fill="#4c9a52"/><circle class="node n3" cx="46" cy="24" r="3.8"/><circle class="node n4" cx="40" cy="40" r="3.8" fill="#4c9a52"/><circle class="node n5" cx="24" cy="44" r="3.8"/><circle class="node n6" cx="16" cy="34" r="3.2"/></g></g></svg>
-      <span><span class="logo-name" style="color:#fff">SYNAPSE</span><span class="logo-sub" style="display:block;color:#7cc46a">Automação e Tecnologia</span></span>
-    </a>
+    <a class="logo" href="#" aria-label="Synapse Automação e Tecnologia"><span class="logo-img-wrap"><img class="logo-img" src="logo-synapse.png" alt="Synapse Automação"></span></a>
     <div class="foot-links">
       <a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#como">Como trabalhamos</a>
       <a href="https://www.instagram.com/synapseautomacao/" target="_blank" rel="noopener">Instagram</a>
@@ -306,6 +338,7 @@ footer a:hover{text-decoration:underline}
 </div></footer>
 
 <script>
+var intro=document.getElementById('intro');if(intro){intro.addEventListener('click',function(){intro.style.display='none'});setTimeout(function(){intro.style.display='none'},3000)}
 document.getElementById('form-contato').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = new FormData(e.target);
