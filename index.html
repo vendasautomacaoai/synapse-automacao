@@ -203,6 +203,18 @@ footer .logo-img{background:#fff;padding:6px 10px;height:56px}
 .wordmark .wm2{font-size:10px;letter-spacing:.3em;color:var(--teal);text-transform:uppercase;display:block;margin-top:3px}
 footer .wordmark .wm1{color:#fff}footer .wordmark .wm2{color:#7cc46a}
 .brain-svg{width:126px}
+
+/* Clique na logo: espalha / junta */
+a.logo,.brain-stage,.intro-logo{cursor:pointer}
+.brain-svg .nd{transition:transform .85s cubic-bezier(.45,0,.25,1),opacity .85s ease}
+.brain-svg .edges{transition:opacity .85s ease}
+.intro-word .w1 span{transition:transform .85s cubic-bezier(.45,0,.25,1),opacity .85s ease}
+body.logo-exploded .brain-svg .nd{animation:none;transform:translate(var(--dx),var(--dy)) scale(.5);opacity:.22}
+body.logo-exploded .brain-svg .edges{animation:none;opacity:.05}
+body.logo-exploded .intro-word .w1 span{animation:none;transform:translateY(-20px) rotate(-9deg);opacity:.18}
+body.logo-gathered .brain-svg .nd{animation:none;transform:translate(0,0) scale(1);opacity:1}
+body.logo-gathered .brain-svg .edges{animation:none;opacity:1}
+body.logo-gathered .intro-word .w1 span{animation:none;transform:translate(0,0);opacity:1}
 @media(max-width:900px){.brain-svg{width:96px}.header-brain{width:50px}.wordmark .wm1{font-size:19px}}
 @media(max-width:900px){.brain-svg{width:84px}.intro-brain{width:104px}.intro-logo{gap:10px}}
 @media(max-width:900px){.brain-stage{width:118px;height:118px}.hero-photo .brain-stage img{width:72px;max-height:84px}.logo-tec{display:none}.logo-img{height:42px}}
@@ -371,6 +383,15 @@ footer .wordmark .wm1{color:#fff}footer .wordmark .wm2{color:#7cc46a}
 
 <script>
 var intro=document.getElementById('intro');if(intro){intro.addEventListener('click',function(){intro.style.display='none'});setTimeout(function(){intro.style.display='none'},4200)}
+
+document.querySelectorAll('a.logo,.brain-stage,.intro-logo').forEach(function(el){
+  el.title='Clique para espalhar ou juntar a logo';
+  el.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();
+    var ex=document.body.classList.toggle('logo-exploded');
+    document.body.classList.toggle('logo-gathered',!ex);
+  });
+});
 document.getElementById('form-contato').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = new FormData(e.target);
