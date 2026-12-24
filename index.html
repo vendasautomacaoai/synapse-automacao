@@ -114,6 +114,29 @@ footer a{color:#e8f0f4;text-decoration:none}
 footer a:hover{text-decoration:underline}
 .foot-links{display:flex;gap:22px;flex-wrap:wrap}
 .copy{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Logo viva: cérebro de nós em movimento */
+.logo-mark{overflow:visible}
+.logo-mark .wire{stroke-dasharray:5 4;animation:wireflow 3.2s linear infinite}
+.logo-mark .wire2{animation-duration:4.6s;animation-direction:reverse}
+.logo-mark .node{transform-box:fill-box;transform-origin:center;animation:nodepulse 2.8s ease-in-out infinite}
+.logo-mark .n2{animation-delay:.45s}.logo-mark .n3{animation-delay:.9s}
+.logo-mark .n4{animation-delay:1.35s}.logo-mark .n5{animation-delay:1.8s}.logo-mark .n6{animation-delay:2.25s}
+.logo-mark .brain{transform-box:fill-box;transform-origin:center;animation:brainfloat 5s ease-in-out infinite}
+@keyframes wireflow{to{stroke-dashoffset:-36}}
+@keyframes nodepulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+@keyframes brainfloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-1.6px) rotate(1.2deg)}}
+.hero-brain{position:absolute;top:18px;right:18px;width:104px;height:104px;filter:drop-shadow(0 10px 24px rgba(11,39,66,.35))}
+.hero-brain .wire{stroke-dasharray:5 4;animation:wireflow 3.2s linear infinite}
+.hero-brain .node{transform-box:fill-box;transform-origin:center;animation:nodepulse 2.8s ease-in-out infinite}
+.hero-brain .n2{animation-delay:.4s}.hero-brain .n3{animation-delay:.8s}.hero-brain .n4{animation-delay:1.2s}
+.hero-brain .n5{animation-delay:1.6s}.hero-brain .n6{animation-delay:2s}.hero-brain .n7{animation-delay:2.4s}
+.hero-brain .brain{transform-box:fill-box;transform-origin:center;animation:brainfloat 5s ease-in-out infinite}
+.proj{transition:transform .25s ease,border-color .25s ease}
+.proj:hover{transform:translateY(-4px);border-top-color:var(--teal)}
+.btn{transition:background .2s ease,transform .2s ease}
+.btn:hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:900px){
   nav a:not(.btn){display:none}
   .hero-grid,.sec-head,.proj-feature,.sobre-grid,.cta-grid{grid-template-columns:1fr}
@@ -133,7 +156,7 @@ footer a:hover{text-decoration:underline}
 
 <header><div class="wrap header-in">
   <a class="logo" href="#" aria-label="Synapse Automação e Tecnologia">
-    <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#11365a"/><g stroke="#3fae9a" stroke-width="2.2"><path d="M18 22 32 14 46 24 40 40 24 44 16 34Z" fill="none"/><path d="M18 22 40 40M32 14 24 44M46 24 16 34" fill="none" opacity=".5"/></g><g fill="#fff"><circle cx="18" cy="22" r="3.8"/><circle cx="32" cy="14" r="3.8" fill="#7cc46a"/><circle cx="46" cy="24" r="3.8"/><circle cx="40" cy="40" r="3.8" fill="#7cc46a"/><circle cx="24" cy="44" r="3.8"/><circle cx="16" cy="34" r="3.2"/></g></svg>
+    <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#11365a"/><g class="brain"><g stroke="#3fae9a" stroke-width="2.2"><path class="wire" d="M18 22 32 14 46 24 40 40 24 44 16 34Z" fill="none"/><path class="wire wire2" d="M18 22 40 40M32 14 24 44M46 24 16 34" fill="none" opacity=".5"/></g><g fill="#fff"><circle class="node n1" cx="18" cy="22" r="3.8"/><circle class="node n2" cx="32" cy="14" r="3.8" fill="#7cc46a"/><circle class="node n3" cx="46" cy="24" r="3.8"/><circle class="node n4" cx="40" cy="40" r="3.8" fill="#7cc46a"/><circle class="node n5" cx="24" cy="44" r="3.8"/><circle class="node n6" cx="16" cy="34" r="3.2"/></g></g></svg>
     <span><span class="logo-name">SYNAPSE</span><span class="logo-sub" style="display:block">Automação e Tecnologia</span></span>
   </a>
   <nav aria-label="Navegação principal">
@@ -156,6 +179,7 @@ footer a:hover{text-decoration:underline}
   </div>
   <figure class="hero-photo" style="margin:0">
     <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1400&auto=format&fit=crop" alt="Interior de uma loja organizada, com prateleiras e produtos expostos" loading="eager">
+    <svg class="hero-brain" viewBox="0 0 64 64" role="img" aria-label="Logo animada da Synapse: cérebro formado por nós conectados"><rect width="64" height="64" rx="12" fill="#0b2742"/><g class="brain"><g stroke="#3fae9a" stroke-width="1.8"><path class="wire" d="M14 26 24 15 38 13 50 22 48 38 36 49 20 47 12 36Z" fill="none"/><path class="wire" d="M14 26 36 49M24 15 48 38M50 22 20 47M38 13 12 36M24 15 36 49" fill="none" opacity=".45"/></g><g fill="#fff"><circle class="node n1" cx="14" cy="26" r="3.4"/><circle class="node n2" cx="24" cy="15" r="3.4" fill="#7cc46a"/><circle class="node n3" cx="38" cy="13" r="3.4"/><circle class="node n4" cx="50" cy="22" r="3.4" fill="#7cc46a"/><circle class="node n5" cx="48" cy="38" r="3.4"/><circle class="node n6" cx="36" cy="49" r="3.4" fill="#7cc46a"/><circle class="node n7" cx="20" cy="47" r="3.2"/><circle class="node n3" cx="12" cy="36" r="3"/></g></g></svg>
     <div class="hero-badge"><strong>15+ projetos</strong><span>publicados e funcionando — plataformas, lojas, sistemas e vitrines comerciais.</span></div>
     <figcaption>Foto ilustrativa.</figcaption>
   </figure>
@@ -266,7 +290,7 @@ footer a:hover{text-decoration:underline}
 <footer><div class="wrap">
   <div class="foot">
     <a class="logo" href="#" aria-label="Synapse Automação e Tecnologia">
-      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#ffffff"/><g stroke="#0f7a6d" stroke-width="2.2"><path d="M18 22 32 14 46 24 40 40 24 44 16 34Z" fill="none"/><path d="M18 22 40 40M32 14 24 44M46 24 16 34" fill="none" opacity=".5"/></g><g fill="#11365a"><circle cx="18" cy="22" r="3.8"/><circle cx="32" cy="14" r="3.8" fill="#4c9a52"/><circle cx="46" cy="24" r="3.8"/><circle cx="40" cy="40" r="3.8" fill="#4c9a52"/><circle cx="24" cy="44" r="3.8"/><circle cx="16" cy="34" r="3.2"/></g></svg>
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#ffffff"/><g class="brain"><g stroke="#0f7a6d" stroke-width="2.2"><path class="wire" d="M18 22 32 14 46 24 40 40 24 44 16 34Z" fill="none"/><path class="wire wire2" d="M18 22 40 40M32 14 24 44M46 24 16 34" fill="none" opacity=".5"/></g><g fill="#11365a"><circle class="node n1" cx="18" cy="22" r="3.8"/><circle class="node n2" cx="32" cy="14" r="3.8" fill="#4c9a52"/><circle class="node n3" cx="46" cy="24" r="3.8"/><circle class="node n4" cx="40" cy="40" r="3.8" fill="#4c9a52"/><circle class="node n5" cx="24" cy="44" r="3.8"/><circle class="node n6" cx="16" cy="34" r="3.2"/></g></g></svg>
       <span><span class="logo-name" style="color:#fff">SYNAPSE</span><span class="logo-sub" style="display:block;color:#7cc46a">Automação e Tecnologia</span></span>
     </a>
     <div class="foot-links">
